@@ -1,0 +1,6 @@
+server:
+  port: 8081
+
+shop:
+  currency: INR
+  low-stock-threshold: 5
