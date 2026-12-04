@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="" ?>
+<beans>
+    <http>
+        <intercept-url pattern="/actuator/health/**" access="permitAll"/>
+        <intercept-url pattern="/api.products/**" method="GET" access="hasAnyRole('CUSTOMER', 'ADMIN')"/>
+        <intercept-url pattern="/api.products/**" method="POST" access="hasRole('ADMIN')"/>
+        <csrf disabled ="true"/>
+    </http>
+    <authentication-manager>
+        <authentication-provider>
+            <user-service>
+                <user name ="alice" password ="pass123" authorities ="ROLE_CUSTOMER"/>
+            </user-service>
+        </authentication-provider>
+    </authentication-manager>
+</beans>

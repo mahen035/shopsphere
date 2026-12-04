@@ -2,6 +2,9 @@ package com.shopsphere.product.controller;
 
 import com.shopsphere.product.entity.Product;
 import com.shopsphere.product.repository.ProductRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
-
+@Tag(name="Products", description = "Product catalogue operations")
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
@@ -27,6 +30,9 @@ public class ProductController {
         this.currency = currency;
     }
 
+    @Operation(summary = "List all products",
+    description = "Returns all products stored in the catalogue")
+    @ApiResponse(responseCode = "200", description = "products returned successfully")
     @GetMapping
     public List<Product> findAll() {
 

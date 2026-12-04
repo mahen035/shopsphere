@@ -1,5 +1,6 @@
 package com.shopsphere.product.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,10 +9,12 @@ import jakarta.persistence.Id;
 import java.math.BigDecimal;
 
 @Entity
+@Schema(description = "Product in the application catalogue")
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Product display identifier", example = "1")
     private Long id;
 
     private String name;
