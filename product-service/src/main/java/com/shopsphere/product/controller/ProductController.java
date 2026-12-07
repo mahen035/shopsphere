@@ -5,7 +5,10 @@ import com.shopsphere.product.repository.ProductRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,9 +37,9 @@ public class ProductController {
     description = "Returns all products stored in the catalogue")
     @ApiResponse(responseCode = "200", description = "products returned successfully")
     @GetMapping
-    public List<Product> findAll() {
+    public ResponseEntity<List<Product>> findAll() {
 
-        return repository.findAll();
+        return ResponseEntity.status(HttpStatus.OK).body(repository.findAll());
     }
 
     @GetMapping("/{id}")
@@ -48,6 +51,7 @@ public class ProductController {
 
     @PostMapping
     public Product create(@RequestBody Product product) {
+
         return repository.save(product);
     }
 

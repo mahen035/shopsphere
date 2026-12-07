@@ -1,5 +1,6 @@
 package com.shopsphere.product.config;
 
+import org.springframework.boot.security.autoconfigure.actuate.web.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -25,7 +26,9 @@ public class SecurityConfig {
         http
                 .csrf(csrf->csrf.disable())
                 .authorizeHttpRequests(auth->auth
+                        .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
+                        .requestMatchers(EndpointRequest.toAnyEndpoint()).hasRole("OPS")
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**","/swagger-ui.html").permitAll()
                         .requestMatchers("/api/products/**").authenticated()
                         //.requestMatchers(HttpMethod.GET, "/api/products/**").hasAnyRole("CUSTOMER", "ADMIN")
@@ -49,6 +52,9 @@ public class SecurityConfig {
         UserDetails admin = User.withUsername("admin")
                 .password(encoder.encode("admin123"))
                 .roles("ADMIN").build();
-        return new InMemoryUserDetailsManager(alice, admin);
+        UserDetails ops = User.withUsername("ops")
+                .password(encoder.encode("ops123"))
+                .roles("OPS").build();
+        return new InMemoryUserDetailsManager(alice, admin, ops);
     }
 }

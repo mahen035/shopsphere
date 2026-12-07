@@ -7,6 +7,7 @@ import org.springframework.cloud.circuitbreaker.resilience4j.Resilience4JConfigB
 import org.springframework.cloud.client.circuitbreaker.Customizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
 
 import java.time.Duration;
 
@@ -27,5 +28,10 @@ public class ClientConfig {
                         .timeoutDuration(Duration.ofSeconds(2))
                         .build())
                 .build());
+    }
+    @Bean
+    public RestClient.Builder restClientBuilder(){
+        return RestClient.builder();
+
     }
 }
